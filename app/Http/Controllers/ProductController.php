@@ -34,17 +34,30 @@ class ProductController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric',
+            'stock' => 'required|integer|min:0',
+            'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
+        // مرحله 1: محصول بدون عکس ذخیره میشه
+        $product = Product::create([
+            'name' => $validated['name'],
+            'price' => $validated['price'],
+            'stock' => $validated['stock'],
+            'description' => $validated['description'] ?? null,
+        ]);
+
+        // مرحله 2: اگر عکس وجود داشت، داخل پوشه‌ی id محصول ذخیره بشه
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('products', 'public');
-            $validated['image'] = $path;
+            $folder = "products/{$product->id}";
+            $path = $request->file('image')->store($folder, 'public');
+
+            // مسیر ذخیره شده رو در محصول آپدیت می‌کنیم
+            $product->update(['image' => $path]);
         }
 
-        Product::create($validated);
-
-        return redirect()->route('products.index')->with('success', 'محصول ثبت شد.');
+        return redirect()->route('products.index')
+            ->with('success', 'محصول با موفقیت ایجاد شد.');
     }
 
 
@@ -59,10 +72,11 @@ class ProductController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Product $product)
     {
-        //
+        return view('admin.products.edit', compact('product'));
     }
+
 
     /**
      * Update the specified resource in storage.

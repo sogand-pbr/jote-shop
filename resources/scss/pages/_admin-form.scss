@@ -1,0 +1,50 @@
+.form-wrapper {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    label {
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        color: var(--brown-medium);
+    }
+
+    input,
+    textarea,
+    select {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border 0.3s ease;
+
+        &:focus {
+            border-color: var(--accent-olive);
+            outline: none;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+    }
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+}

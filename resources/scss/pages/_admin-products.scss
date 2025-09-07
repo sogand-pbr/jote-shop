@@ -1,0 +1,128 @@
+.admin-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h1 {
+        font-size: 22px;
+        color: var(--brown-medium);
+    }
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+
+    thead {
+        background: var(--brown-light);
+        color: #fff;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    tbody tr:nth-child(even) {
+        background: var(--base-alt);
+    }
+
+    tbody tr:hover {
+        background: var(--accent-yellow);
+        transition: background 0.3s ease;
+    }
+}
+
+.product-thumb {
+    width: 60px;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+
+    .inline-form {
+        display: inline;
+    }
+}
+
+/* --- دکمه‌ها --- */
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    &.btn-primary {
+        background: var(--accent-olive);
+        color: #fff;
+
+        &:hover {
+            background: var(--accent-rose);
+        }
+    }
+
+    &.btn-sm {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+
+    &.btn-edit {
+        background: var(--accent-yellow);
+        color: #333;
+
+        &:hover {
+            background: var(--brown-light);
+            color: #fff;
+        }
+    }
+
+    &.btn-delete {
+        background: #e57373;
+        color: #fff;
+
+        &:hover {
+            background: #c62828;
+        }
+    }
+}
+
+/* --- ریسپانسیو --- */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
