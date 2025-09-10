@@ -1,13 +1,98 @@
-header {
-    background: var(--brown-light);
-    padding: 20px;
-    text-align: center;
-    color: #fff;
-    font-size: 22px;
-    font-weight: bold;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.header {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    .logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-main);
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: var(--accent-olive);
+        }
+    }
+
+    nav {
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+
+            li {
+                a {
+                    font-size: 16px;
+                    font-weight: 500;
+                    color: var(--text-main);
+                    text-decoration: none;
+                    position: relative;
+                    transition: color 0.3s ease;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        bottom: -6px;
+                        left: 0;
+                        width: 0;
+                        height: 2px;
+                        background: var(--accent-rose);
+                        transition: width 0.3s ease;
+                    }
+
+                    &:hover {
+                        color: var(--accent-olive);
+
+                        &::after {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* منوی همبرگری برای موبایل */
+    .menu-toggle {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: var(--text-main);
+    }
 
     @media (max-width: 768px) {
-        font-size: 18px;
+        flex-wrap: wrap;
+
+        nav {
+            width: 100%;
+            margin-top: 10px;
+
+            ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                display: none;
+            }
+
+            &.open ul {
+                display: flex;
+            }
+        }
+
+        .menu-toggle {
+            display: block;
+        }
     }
 }

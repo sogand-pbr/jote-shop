@@ -1,13 +1,34 @@
-// صفحه فروشگاه
+
+body {
+    font-family: "IRANSans", sans-serif;
+    background-color: var(--base-bg);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+}
+
+.shop-header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--base-alt);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+    h1 {
+        font-size: 1.8rem;
+        color: var(--brown-medium);
+        margin: 0;
+    }
+}
 
 .container {
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 0 15px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.5rem;
 }
 
 .products {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
 }

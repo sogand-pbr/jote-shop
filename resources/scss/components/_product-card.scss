@@ -1,43 +1,66 @@
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-}
 
 .product {
-    background: var(--base-alt);
-    border: 1px solid var(--brown-medium);
-    padding: 15px;
-    border-radius: 12px;
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1rem;
     text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 
     &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-link {
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     img {
-        max-width: 100%;
-        border-radius: 8px;
-        margin-bottom: 10px;
+        width: 100%;
+        max-height: 220px;
+        object-fit: cover;
+        border-radius: 0.8rem;
+        margin-bottom: 0.75rem;
     }
 
-    h2 {
-        font-size: 20px;
-        margin-bottom: 8px;
-        color: var(--brown-medium);
-    }
-
-    p {
-        margin: 5px 0;
-        font-size: 14px;
-        color: var(--text-muted);
+    .product-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0.5rem 0;
+        color: var(--text-main);
     }
 
     .price {
+        font-size: 0.9rem;
         color: var(--accent-olive);
-        font-weight: bold;
-        font-size: 16px;
+        font-weight: 500;
+    }
+
+    form {
+        margin-top: 1rem;
+    }
+
+    .add-to-cart-btn {
+        width: 100%;
+        background: var(--accent-olive);
+        color: #fff;
+        border: none;
+        border-radius: 0.7rem;
+        padding: 0.7rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+
+        &:hover {
+            background: var(--brown-light);
+        }
     }
 }
