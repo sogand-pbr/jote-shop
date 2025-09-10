@@ -1,0 +1,57 @@
+.product-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+
+    @media (min-width: 768px) {
+        flex-direction: row;
+    }
+
+    .product-image {
+        flex: 1;
+        img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    }
+
+    .product-details {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        h1 {
+            font-size: 1.8rem;
+            color: #3b2f2f;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #6b4226;
+            font-weight: bold;
+        }
+
+        .stock {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .btn-accent {
+            background: #8a9a5b; // سبز زیتونی
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+
+            &:hover {
+                background: #6e7c46;
+            }
+        }
+    }
+}

@@ -30,12 +30,10 @@ Route::resource('products', ProductController::class);
 //// حذف محصول
 //Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
 
-
-
-
-
-
 Route::get('/shop', [ProductController::class, 'shopIndex'])->name('shop.index');
+
+Route::get('/shop/products/{product}', [ProductController::class, 'show'])->name('shop.products.show');
+
 
 
 Route::prefix('admin')->group(function () {
